@@ -3,502 +3,401 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kado Care | Meet Kado, your AI health advisor</title>
-  <meta name="description" content="Send your blood report to Kado on WhatsApp, have a short voice call, and get your Kado Key: a plan signed by a Kado doctor." />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <title>Kado | Know which supplements you actually need</title>
+  <meta name="description" content="Kado helps you find the supplements your body needs, choose a brand you can trust, and see if they are working. Checked by real doctors. On WhatsApp, in English, Hindi or Hinglish." />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --cream: #FDF6EE;
+      --sand: #F6EBDD;
       --peach: #F5C9A0;
       --coral: #E8866A;
+      --coral-deep: #C9634A;
       --green: #3D7A5F;
-      --green-deep: #2D8A6A;
+      --green-deep: #2D6B53;
       --green-light: #EAF4EF;
-      --green-tint: #E8F5F0;
+      --blue-light: #E6EFF8;
+      --mauve-light: #F0E7F1;
       --brown: #3B2A1A;
-      --muted: #9B8778;
+      --muted: #7E6B5D;
+      --line: rgba(59,42,26,0.09);
       --white: #FFFFFF;
       --wa: #25D366;
+      --wa-deep: #1DA851;
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--cream);
       color: var(--brown);
       font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.6;
       overflow-x: hidden;
     }
+    a { color: inherit; }
 
-    /* Blob background */
-    .bg-blobs {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
-    }
-    .blob-1 { width: 500px; height: 500px; background: var(--peach); top: -100px; right: -100px; animation: float1 8s ease-in-out infinite; }
-    .blob-2 { width: 400px; height: 400px; background: #B5D9C8; bottom: -80px; left: -80px; animation: float2 10s ease-in-out infinite; }
-    .blob-3 { width: 300px; height: 300px; background: #F9DECE; top: 40%; left: 30%; animation: float3 12s ease-in-out infinite; }
-
-    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,30px)} }
-    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-20px)} }
-    @keyframes float3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,20px)} }
-
-    /* Layout */
-    .wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 0 24px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
     /* Nav */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 28px 0 0;
-    }
-    .logo {
-      font-family: 'Fraunces', serif;
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--brown);
-      letter-spacing: -0.3px;
-    }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+    .logo { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 500; letter-spacing: -0.3px; text-decoration: none; }
     .logo span { color: var(--coral); }
-    .badge {
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 100px;
-      letter-spacing: 0.3px;
-      transition: opacity 0.2s ease;
-    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--brown); }
+    .nav-cta { background: var(--brown); color: var(--cream) !important; padding: 9px 16px; border-radius: 100px; font-weight: 500; }
+    @media (max-width: 720px) { .nav-links .hide-sm { display: none; } }
 
-    /* Tab switcher */
-    .tab-bar {
-      display: flex;
-      gap: 6px;
-      margin-top: 22px;
-      background: rgba(255,255,255,0.6);
-      border-radius: 14px;
-      padding: 5px;
-      backdrop-filter: blur(8px);
-    }
-    .tab-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      padding: 10px 0;
-      border-radius: 10px;
-      transition: background 0.22s ease, color 0.22s ease;
-    }
-    .tab-btn.active {
-      background: var(--white);
-      color: var(--brown);
-      box-shadow: 0 1px 8px rgba(59,42,26,0.09);
-    }
-
-    /* Panels */
-    .panel {
-      display: none;
-      flex-direction: column;
-      gap: 28px;
-      padding: 44px 0 48px;
-      animation: fadeUp 0.45s ease forwards;
-    }
-    .panel.active { display: flex; }
-
-    /* Eyebrow */
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .eyebrow-dot {
-      width: 8px; height: 8px;
-      background: var(--coral);
-      border-radius: 50%;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.6} }
-    .eyebrow-text {
-      font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      font-weight: 400;
-    }
-
-    h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(36px, 9vw, 50px);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -1px;
-      color: var(--brown);
-    }
-    h1 em { font-style: italic; color: var(--coral); }
-
-    .subtitle {
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--muted);
-      font-weight: 300;
-      max-width: 360px;
-    }
-
-    /* Cards row */
-    .cards {
-      display: flex;
-      gap: 12px;
-    }
-    .card {
-      flex: 1;
-      background: var(--white);
-      border-radius: 18px;
-      padding: 18px 14px;
-      box-shadow: 0 2px 20px rgba(59,42,26,0.06);
-    }
-    .card-icon { font-size: 22px; margin-bottom: 10px; }
-    .card-title { font-size: 13px; font-weight: 500; color: var(--brown); margin-bottom: 4px; }
-    .card-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
-
-    /* Use-case blocks (doctor flows) */
-    .usecase {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 22px 20px;
-      box-shadow: 0 2px 20px rgba(59,42,26,0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .usecase-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .usecase-num {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: var(--green-light);
-      color: var(--green-deep);
-      font-size: 12px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .usecase-title {
-      font-family: 'Fraunces', serif;
-      font-size: 17px;
-      font-weight: 400;
-      color: var(--brown);
-      letter-spacing: -0.3px;
-    }
-    .usecase-body {
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-    .usecase-body strong { color: var(--brown); font-weight: 500; }
-    .usecase-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .step-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--coral);
-      flex-shrink: 0;
-      margin-top: 5px;
-    }
-
-    /* Highlight strip */
-    .highlight {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--green-light);
-      border-radius: 16px;
-      padding: 16px 18px;
-    }
-    .highlight-emoji { font-size: 22px; flex-shrink: 0; }
-    .highlight-text { font-size: 13px; line-height: 1.5; color: var(--green); }
-    .highlight-text strong { font-weight: 500; color: var(--green-deep); }
-
-    /* CTA */
-    .cta-section { display: flex; flex-direction: column; gap: 12px; }
-
-    .whatsapp-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: var(--wa);
-      color: white;
-      text-decoration: none;
-      padding: 17px 28px;
-      border-radius: 16px;
-      font-size: 15px;
-      font-weight: 500;
+    /* Buttons */
+    .wa-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      background: var(--wa); color: var(--white); text-decoration: none;
+      padding: 16px 28px; border-radius: 16px; font-size: 16px; font-weight: 600;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.30);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 24px rgba(37,211,102,0.32);
     }
-    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.42); }
-    .whatsapp-btn:active { transform: translateY(0); }
-    .whatsapp-btn:focus-visible { outline: 3px solid var(--green-deep); outline-offset: 3px; }
-
-    .whatsapp-btn.outline {
-      background: var(--white);
-      color: var(--green-deep);
-      border: 1.5px solid rgba(37,211,102,0.5);
-      box-shadow: 0 2px 14px rgba(37,211,102,0.1);
-    }
-    .whatsapp-btn.outline:hover { box-shadow: 0 6px 20px rgba(37,211,102,0.18); }
-    .whatsapp-btn.outline svg path { fill: var(--wa); }
-
+    .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.40); }
+    .wa-btn:focus-visible { outline: 3px solid var(--green-deep); outline-offset: 3px; }
     .wa-icon { width: 22px; height: 22px; flex-shrink: 0; }
+    .btn-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
 
-    .cta-note { text-align: center; font-size: 12px; color: var(--muted); }
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; padding: 40px 0 72px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--green-deep); background: var(--green-light); padding: 6px 12px; border-radius: 100px; margin-bottom: 22px; font-weight: 500; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 22px; }
+    h1 em { font-style: italic; color: var(--coral); }
+    .lead { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 32px; }
 
-    /* Kado meaning card */
-    .kado-card-inner {
-      background: var(--green-tint);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
+    /* Plan card (hero visual) */
+    .plan {
+      background: var(--white); border-radius: 28px; padding: 24px;
+      box-shadow: 0 20px 60px rgba(59,42,26,0.10); border: 1px solid var(--line);
+      position: relative;
     }
-    .kado-card-emoji { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
-    .kado-card-text {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--green-deep);
-      font-weight: 400;
-      font-style: italic;
-    }
+    .plan-tag { position: absolute; top: -12px; right: 24px; background: var(--brown); color: var(--cream); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; }
+    .plan-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .plan-title { font-family: 'Fraunces', serif; font-size: 20px; }
+    .plan-sub { font-size: 12px; color: var(--muted); }
+    .supp { border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; }
+    .supp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .supp-name { font-weight: 600; font-size: 15px; }
+    .supp-dose { font-size: 12px; color: var(--muted); }
+    .supp-why { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .supp-why b { color: var(--brown); font-weight: 500; }
+    .pill { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
+    .pill.low { background: #FBE3DA; color: var(--coral-deep); }
+    .pill.ok { background: var(--green-light); color: var(--green-deep); }
+    .brands { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .brand { font-size: 12px; background: var(--sand); border-radius: 10px; padding: 5px 9px; }
+    .brand.pick { background: var(--green-light); color: var(--green-deep); font-weight: 500; }
+    .progress { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; background: var(--blue-light); border-radius: 16px; font-size: 13px; }
+    .progress-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.8); border-radius: 8px; overflow: hidden; }
+    .progress-bar span { display: block; height: 100%; width: 62%; background: var(--green); border-radius: 8px; }
+    .plan-sign { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--green-deep); margin-top: 14px; }
+    .plan-sign::before { content: "✓"; display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border-radius: 50%; background: var(--green); color: var(--white); font-size: 11px; }
 
-    /* Footer */
-    footer {
-      margin-top: auto;
-      padding: 24px 0 32px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-label { font-size: 13px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--coral-deep); font-weight: 500; margin-bottom: 12px; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 16px; max-width: 720px; }
+    h2 em { font-style: italic; color: var(--coral); }
+    .section-lead { font-size: 17px; color: var(--muted); max-width: 640px; }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    /* Problem */
+    .problem { background: var(--white); border-radius: 32px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .guess-list { list-style: none; display: grid; gap: 10px; }
+    .guess-list li { display: flex; gap: 12px; align-items: center; background: var(--sand); padding: 14px 16px; border-radius: 14px; font-size: 15px; }
 
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; }
-    }
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+    .step { border-radius: 28px; padding: 28px 24px; border: 1px solid var(--line); }
+    .step:nth-child(1) { background: var(--blue-light); }
+    .step:nth-child(2) { background: var(--green-light); }
+    .step:nth-child(3) { background: var(--mauve-light); }
+    .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 17px; margin-bottom: 18px; }
+    .step h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 23px; letter-spacing: -0.3px; margin-bottom: 10px; }
+    .step p { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    .step ul { list-style: none; display: grid; gap: 8px; }
+    .step li { font-size: 14px; display: flex; gap: 10px; }
+    .step li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; margin-top: 9px; }
 
-    @media (max-width: 360px) {
-      .cards { flex-direction: column; }
-    }
-  
-    h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 26px;
-      font-weight: 300;
-      line-height: 1.2;
-      letter-spacing: -0.5px;
-      color: var(--brown);
-    }
-    section { display: flex; flex-direction: column; gap: 14px; }
-    .key-letter {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: var(--coral);
-      color: var(--white);
-      font-family: 'Fraunces', serif;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .data-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .disclaimer { font-size: 11px; line-height: 1.6; color: var(--muted); font-style: italic; margin-top: 10px; }
+    /* Two ways to start */
+    .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+    .way { background: var(--white); border-radius: 28px; padding: 28px; border: 1px solid var(--line); }
+    .way h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; margin-bottom: 8px; }
+    .way p { font-size: 15px; color: var(--muted); }
+
+    /* Evidence */
+    .evidence { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; }
+    .evidence-points { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+    .evidence-points li { display: flex; gap: 12px; font-size: 15px; }
+    .evidence-points li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; margin-top: 10px; }
+    .guideline { background: var(--white); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: 0 20px 60px rgba(59,42,26,0.08); }
+    .guideline-date { font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--coral-deep); font-weight: 500; }
+    .guideline-src { font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.3; margin: 8px 0 18px; }
+    .guideline blockquote { border-left: 3px solid var(--coral); padding: 4px 0 4px 16px; font-size: 16px; line-height: 1.6; }
+    .guideline-grade { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 500; background: #FBE3DA; color: var(--coral-deep); padding: 4px 10px; border-radius: 100px; }
+    .guideline-means { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+    .guideline-means b { color: var(--brown); font-weight: 600; }
+    .guideline a { font-size: 13px; color: var(--green-deep); display: inline-block; margin-top: 12px; }
+
+    /* Doctor + honest */
+    .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .trust-card { border-radius: 28px; padding: 32px; }
+    .trust-card.dark { background: var(--brown); color: var(--cream); }
+    .trust-card.dark p { color: rgba(253,246,238,0.75); }
+    .trust-card.light { background: var(--sand); }
+    .trust-card h3 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 28px; line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.4px; }
+    .trust-card p { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+    .trust-card ul { list-style: none; display: grid; gap: 10px; margin-top: 6px; }
+    .trust-card li { font-size: 15px; display: flex; gap: 10px; }
+    .trust-card li::before { content: "✓"; color: var(--green); font-weight: 600; }
+
+    /* Data */
+    .data { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+    .data div { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 20px; font-size: 14px; }
+    .data b { display: block; font-family: 'Fraunces', serif; font-weight: 400; font-size: 18px; margin-bottom: 4px; }
+
+    /* Final CTA */
+    .final { text-align: center; background: var(--white); border-radius: 32px; padding: 64px 24px; }
+    .final h2 { margin-left: auto; margin-right: auto; }
+    .final .section-lead { margin: 0 auto 28px; }
+
+    footer { padding: 40px 0 48px; font-size: 13px; color: var(--muted); text-align: center; }
     footer a { color: var(--green-deep); }
-    .card-box {
-      border-radius: 24px;
-      padding: 24px 18px;
-      border: 1px solid rgba(59,42,26,0.06);
+    .disclaimer { font-size: 12px; font-style: italic; max-width: 720px; margin: 10px auto 0; line-height: 1.6; }
+
+    @media (max-width: 880px) {
+      .hero, .problem, .trust, .ways, .evidence { grid-template-columns: 1fr; }
+      .hero { gap: 40px; padding-top: 16px; }
+      .steps { grid-template-columns: 1fr; }
+      .data { grid-template-columns: 1fr 1fr; }
+      .problem { padding: 32px 24px; }
+      section { padding: 48px 0; }
     }
-    .card-box.blue { background: #E6EFF8; }
-    .card-box.green { background: var(--green-light); }
-    .card-box.mauve { background: #F0E7F1; }
-    .card-box .highlight { background: var(--white); }
-    .card-box .data-list .step { font-size: 13px; }
+    @media (max-width: 480px) {
+      .data { grid-template-columns: 1fr; }
+      .wa-btn { width: 100%; }
+      .plan { padding: 20px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
 
-<div class="bg-blobs">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-</div>
-
-<div class="wrapper">
+<div class="wrap">
 
   <nav>
-    <div class="logo">kado<span>.</span>care</div>
-    <div class="badge">Signed by doctors</div>
+    <a class="logo" href="/">kado<span>.</span>care</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#doctors">Doctors</a>
+      <a class="nav-cta" href="https://wa.me/918867062200?text=Hi%20Kado%2C%20help%20me%20find%20the%20right%20supplements." data-start target="_blank" rel="noopener">Start on WhatsApp</a>
+    </div>
   </nav>
 
-  <main class="panel active">
-
-    <h1>Meet Kado, <span style="color:var(--coral);">the AI health advisor guided by a real doctor.</span></h1>
-
-    <p class="subtitle">We know you can&rsquo;t trust an AI with your health. That&rsquo;s why every recommendation is signed off by a real doctor. Kado is the bridge between you and them.</p>
-
-    <div class="cta-section">
-      <a class="whatsapp-btn" href="https://wa.me/918867062200?text=Hi%20Kado%2C%20I%20want%20my%20Kado%20Key." target="_blank" rel="noopener">
-        <svg class="wa-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.123.554 4.118 1.528 5.855L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Built by doctors</div>
+      <h1>Know which supplements you <em>actually</em> need.</h1>
+      <p class="lead">Kado is your one place to find the right supplements for your body, choose a brand you can trust, and see if they are working.</p>
+      <a class="wa-btn" href="https://wa.me/918867062200?text=Hi%20Kado%2C%20help%20me%20find%20the%20right%20supplements." data-start target="_blank" rel="noopener">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.123.554 4.118 1.528 5.855L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Start on WhatsApp
       </a>
-      <p class="cta-note">English, Hindi or Hinglish. No app to download.</p>
+      <p class="btn-note">Free. English, Hindi or Hinglish. No app to download.</p>
     </div>
 
-    <section class="card-box blue">
-      <h2>Four simple steps</h2>
-      <div class="usecase">
-        <div class="usecase-header">
-          <div class="usecase-num">1</div>
-          <div class="usecase-title">Say hi on WhatsApp</div>
-        </div>
-        <div class="usecase-body">Message Kado and agree to how we keep your data safe.</div>
+    <div class="plan" aria-label="Example of a Kado supplement plan">
+      <div class="plan-tag">Example</div>
+      <div class="plan-head">
+        <div class="plan-title">Your supplements</div>
+        <div class="plan-sub">From your blood report</div>
       </div>
-      <div class="usecase">
-        <div class="usecase-header">
-          <div class="usecase-num">2</div>
-          <div class="usecase-title">Send your blood report</div>
+      <div class="supp">
+        <div class="supp-top">
+          <div><div class="supp-name">Vitamin D3</div><div class="supp-dose">Once a day, after lunch</div></div>
+          <span class="pill low">Low in report</span>
         </div>
-        <div class="usecase-body">A PDF or a clear photo from any lab is fine. Kado reads it and sends you a short summary to confirm.</div>
+        <div class="supp-why"><b>Why:</b> your vitamin D was below the healthy range.</div>
+        <div class="brands"><span class="brand pick">Brand A &middot; ₹4/day</span><span class="brand">Brand B &middot; ₹6/day</span><span class="brand">Brand C &middot; ₹3/day</span></div>
       </div>
-      <div class="usecase">
-        <div class="usecase-header">
-          <div class="usecase-num">3</div>
-          <div class="usecase-title">Talk to Kado</div>
+      <div class="supp">
+        <div class="supp-top">
+          <div><div class="supp-name">Vitamin B12</div><div class="supp-dose">Once a day, morning</div></div>
+          <span class="pill low">Borderline</span>
         </div>
-        <div class="usecase-body">A short voice call, in the language you are comfortable with, about how you feel, your history, your medicines and your goals.</div>
+        <div class="supp-why"><b>Why:</b> you are vegetarian and your B12 is at the low end.</div>
       </div>
-      <div class="usecase">
-        <div class="usecase-header">
-          <div class="usecase-num">4</div>
-          <div class="usecase-title">Get your Kado Key</div>
+      <div class="supp">
+        <div class="supp-top">
+          <div><div class="supp-name">Iron</div><div class="supp-dose">Not needed</div></div>
+          <span class="pill ok">Normal</span>
         </div>
-        <div class="usecase-body">A Kado doctor reviews your report and your call, then signs your Key. It arrives on WhatsApp.</div>
+        <div class="supp-why"><b>Skip it:</b> your iron levels are healthy.</div>
       </div>
-    </section>
+      <div class="progress">
+        <span>Retest in 90 days</span>
+        <div class="progress-bar"><span></span></div>
+        <span>Day 56</span>
+      </div>
+      <div class="plan-sign">Reviewed by a Kado doctor</div>
+    </div>
+  </header>
 
-    <section class="card-box green">
-      <h2>One Key. Everything you need to know and do.</h2>
-      <p class="subtitle">Your Kado Key is your personal health plan, written in plain words and signed by a Kado doctor. It has three parts.</p>
-      <div class="usecase">
-        <div class="usecase-header">
-          <div class="key-letter">K</div>
-          <div class="usecase-title">Knowledge</div>
-        </div>
-        <div class="usecase-body"><strong>Where you stand.</strong> What needs attention in your report, what is already healthy, and a short note from your doctor.</div>
+  <section style="padding-top:0;">
+    <div class="problem">
+      <div>
+        <div class="section-label">The problem</div>
+        <h2>Most of us <em>guess.</em></h2>
+        <p class="section-lead">We take what a friend suggested, what an ad promised, or whatever was on the pharmacy shelf. We never find out if we needed it, or if it worked. Kado starts with your body instead.</p>
       </div>
-      <div class="usecase">
-        <div class="usecase-header">
-          <div class="key-letter">E</div>
-          <div class="usecase-title">Execution</div>
-        </div>
-        <div class="usecase-body"><strong>What to do.</strong> Supplements, doctor visits and medicines, the tests to do next, food, movement, sleep and stress. Each step says which values it should help.</div>
-      </div>
-      <div class="usecase">
-        <div class="usecase-header">
-          <div class="key-letter">Y</div>
-          <div class="usecase-title">Your must-knows</div>
-        </div>
-        <div class="usecase-body"><strong>What to keep in mind.</strong> The warning signs that mean &ldquo;see a doctor in person now&rdquo;, and when Kado will check in with you.</div>
-      </div>
-      <div class="highlight">
-        <div class="highlight-text">Kado stays with you after your Key, with regular check-ins on WhatsApp and help when your next report comes in.</div>
-      </div>
-    </section>
+      <ul class="guess-list">
+        <li>&ldquo;My friend said everyone should take this.&rdquo;</li>
+        <li>&ldquo;I saw it in an ad on Instagram.&rdquo;</li>
+        <li>&ldquo;There are 40 brands. Which one is real?&rdquo;</li>
+        <li>&ldquo;I&rsquo;ve taken it for a year. Is it doing anything?&rdquo;</li>
+      </ul>
+    </div>
+  </section>
 
-    <section class="card-box mauve">
-        <h2>Every Key is signed by a doctor</h2>
-        <div class="subtitle">Kado is run by doctors. AI helps us read your report and listen to your story, but a registered Kado doctor checks every Key, edits it where needed, and signs it with their name and registration number. Nothing reaches you without that sign-off.</div>
-    </section>
+  <section id="how">
+    <div class="section-label">How Kado works</div>
+    <h2>Find it. Choose it. <em>Check it works.</em></h2>
+    <p class="section-lead">Everything happens on WhatsApp, in a few minutes, in your language.</p>
 
-    <section class="card-box blue">
-        <h2>Your data, kept safe</h2>
-        <ul class="data-list">
-          <li class="step"><span class="step-dot"></span><span>Your data stays in India and is encrypted.</span></li>
-          <li class="step"><span class="step-dot"></span><span>We only use it to make and follow up on your Key.</span></li>
-          <li class="step"><span class="step-dot"></span><span>We never sell your data.</span></li>
-          <li class="step"><span class="step-dot"></span><span>Type DELETE on WhatsApp any time and we erase it.</span></li>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Find what you need</h3>
+        <p>A short list made for you, not for everyone.</p>
+        <ul>
+          <li>Based on your blood report, or a few quick questions</li>
+          <li>The reason for each supplement, in plain words</li>
+          <li>How much and when to take it</li>
+          <li>What you can skip</li>
         </ul>
-        <div class="usecase-body">Read our <a href="/privacy" style="color:var(--green-deep);">Privacy policy</a>.</div>
-    </section>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Choose a brand</h3>
+        <p>Good options side by side, so you can pick with confidence.</p>
+        <ul>
+          <li>2 or 3 good options for each supplement</li>
+          <li>Compared on form, dose, testing and price per day</li>
+          <li>Order in a tap from a trusted pharmacy</li>
+        </ul>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Track, measure, improve</h3>
+        <p>Find out if it&rsquo;s actually working.</p>
+        <ul>
+          <li>A gentle daily reminder on WhatsApp</li>
+          <li>A nudge before you run out</li>
+          <li>A retest after about 3 months to see your numbers move</li>
+          <li>Your plan updated as you improve</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
+  <section id="evidence" style="padding-top:0;">
+    <div class="evidence">
+      <div>
+        <div class="section-label">Latest evidence</div>
+        <h2>The science keeps changing. <em>Kado keeps up.</em></h2>
+        <p class="section-lead">What doctors know about supplements changes every year. Most people never hear about it, so they keep buying what was recommended years ago.</p>
+        <ul class="evidence-points">
+          <li>Every suggestion is based on the latest medical guidelines and research.</li>
+          <li>When the evidence changes, your plan changes with it.</li>
+          <li>We show you the source, so you can see why.</li>
+        </ul>
+      </div>
+      <div class="guideline">
+        <div class="guideline-date">March 2026 &middot; New guideline</div>
+        <div class="guideline-src">American College of Cardiology and American Heart Association guideline on cholesterol</div>
+        <blockquote>&ldquo;In individuals with dyslipidemia, the use of dietary supplements is not recommended to lower LDL-C or TG.&rdquo;</blockquote>
+        <span class="guideline-grade">Class 3: No benefit</span>
+        <div class="guideline-means"><b>What it means:</b> if your cholesterol or triglycerides are high, the latest evidence says &ldquo;cholesterol support&rdquo; supplements are not the answer. Kado will tell you that, and point you to what does help.</div>
+        <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423" target="_blank" rel="noopener">Read the guideline</a>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>Your report has answers. Let&rsquo;s find them together.</h2>
-      <a class="whatsapp-btn" href="https://wa.me/918867062200?text=Hi%20Kado%2C%20I%20want%20my%20Kado%20Key." target="_blank" rel="noopener">
-        <svg class="wa-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.123.554 4.118 1.528 5.855L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
+  <section style="padding-top:0;">
+    <div class="section-label">Start your way</div>
+    <h2>Start with nothing. <em>Add more when you like.</em></h2>
+    <p class="section-lead">Anyone can start, with no report and no health records. The more you share, the more personal your plan gets.</p>
+    <div class="ways">
+      <div class="way">
+        <h3>Start with a few questions</h3>
+        <p>Tell Kado about your food, routine, medicines and goals. You get a starting plan, and the tests that would make it more precise.</p>
+      </div>
+      <div class="way">
+        <h3>Add your reports and history</h3>
+        <p>Send a blood report from any lab as a PDF or photo, and tell Kado about past illnesses. Your plan is then built on your actual numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors" style="padding-top:0;">
+    <div class="trust">
+      <div class="trust-card dark">
+        <h3>Built and run by doctors</h3>
+        <p>AI helps us read your report and understand your routine. A registered Kado doctor reviews your plan before it reaches you.</p>
+        <p>If something in your report needs a doctor rather than a supplement, we&rsquo;ll tell you clearly.</p>
+      </div>
+      <div class="trust-card light">
+        <h3>Honest about supplements</h3>
+        <ul>
+          <li>Supplements support your health. They don&rsquo;t replace medicines.</li>
+          <li>We never ask you to stop a medicine your doctor gave you.</li>
+          <li>We only suggest what your body needs, and tell you what to skip.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="section-label">Your data</div>
+    <h2>Your health data, <em>kept safe.</em></h2>
+    <div class="data">
+      <div><b>Stays in India</b>Your data is stored in India and encrypted.</div>
+      <div><b>Used for you</b>Only to make and follow up on your plan.</div>
+      <div><b>Never sold</b>We never sell your data to anyone.</div>
+      <div><b>Yours to delete</b>Type DELETE on WhatsApp any time and we erase it.</div>
+    </div>
+    <p class="btn-note">Read our <a href="/privacy" style="color:var(--green-deep);">Privacy policy</a>.</p>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="final">
+      <h2>Stop guessing. <em>Start with your body.</em></h2>
+      <p class="section-lead">Say hi to Kado on WhatsApp. It&rsquo;s free and takes a few minutes.</p>
+      <a class="wa-btn" href="https://wa.me/918867062200?text=Hi%20Kado%2C%20help%20me%20find%20the%20right%20supplements." data-start target="_blank" rel="noopener">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.123.554 4.118 1.528 5.855L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Start on WhatsApp
       </a>
-    </section>
-
-  </main>
+    </div>
+  </section>
 
   <footer>
-    &copy; 2026 Kado Care &middot; WhatsApp +91 88670 62200 &middot; <a href="/privacy">Privacy policy</a>
-    <p class="disclaimer">Kado gives health guidance reviewed by registered doctors. It is not an emergency service. In an emergency, call 112 or go to the nearest hospital.</p>
+    &copy; 2026 Kado Care &middot; WhatsApp +91 88670 62200 &middot; <a href="/privacy">Privacy policy</a> &middot; <a href="/doctor">For doctors</a>
+    <p class="disclaimer">Kado gives guidance on supplements and health, reviewed by registered doctors. Supplements are not meant to diagnose, treat, cure or prevent any disease. Kado is not an emergency service. In an emergency, call 112 or go to the nearest hospital.</p>
   </footer>
 
 </div>
+
+<script>
+  // Where every "Start" button goes. Change this one line to point the buttons somewhere else.
+  const START_LINK = "https://wa.me/918867062200?text=Hi%20Kado%2C%20help%20me%20find%20the%20right%20supplements.";
+  document.querySelectorAll("[data-start]").forEach(a => a.href = START_LINK);
+</script>
 
 </body>
 </html>
