@@ -111,7 +111,6 @@
     .problem { background: var(--white); border-radius: 32px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
     .guess-list { list-style: none; display: grid; gap: 10px; }
     .guess-list li { display: flex; gap: 12px; align-items: center; background: var(--sand); padding: 14px 16px; border-radius: 14px; font-size: 15px; }
-    .guess-list li span { font-size: 20px; }
 
     /* Steps */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
@@ -129,9 +128,22 @@
     /* Two ways to start */
     .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
     .way { background: var(--white); border-radius: 28px; padding: 28px; border: 1px solid var(--line); }
-    .way-icon { font-size: 28px; margin-bottom: 12px; }
     .way h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; margin-bottom: 8px; }
     .way p { font-size: 15px; color: var(--muted); }
+
+    /* Evidence */
+    .evidence { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; }
+    .evidence-points { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+    .evidence-points li { display: flex; gap: 12px; font-size: 15px; }
+    .evidence-points li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; margin-top: 10px; }
+    .guideline { background: var(--white); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: 0 20px 60px rgba(59,42,26,0.08); }
+    .guideline-date { font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--coral-deep); font-weight: 500; }
+    .guideline-src { font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.3; margin: 8px 0 18px; }
+    .guideline blockquote { border-left: 3px solid var(--coral); padding: 4px 0 4px 16px; font-size: 16px; line-height: 1.6; }
+    .guideline-grade { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 500; background: #FBE3DA; color: var(--coral-deep); padding: 4px 10px; border-radius: 100px; }
+    .guideline-means { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+    .guideline-means b { color: var(--brown); font-weight: 600; }
+    .guideline a { font-size: 13px; color: var(--green-deep); display: inline-block; margin-top: 12px; }
 
     /* Doctor + honest */
     .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -160,7 +172,7 @@
     .disclaimer { font-size: 12px; font-style: italic; max-width: 720px; margin: 10px auto 0; line-height: 1.6; }
 
     @media (max-width: 880px) {
-      .hero, .problem, .trust, .ways { grid-template-columns: 1fr; }
+      .hero, .problem, .trust, .ways, .evidence { grid-template-columns: 1fr; }
       .hero { gap: 40px; padding-top: 16px; }
       .steps { grid-template-columns: 1fr; }
       .data { grid-template-columns: 1fr 1fr; }
@@ -190,7 +202,7 @@
 
   <header class="hero">
     <div>
-      <div class="eyebrow">Checked by real doctors</div>
+      <div class="eyebrow">Built by doctors</div>
       <h1>Know which supplements you <em>actually</em> need.</h1>
       <p class="lead">Kado is your one place to find the right supplements for your body, choose a brand you can trust, and see if they are working.</p>
       <a class="wa-btn" href="https://wa.me/918867062200?text=Hi%20Kado%2C%20help%20me%20find%20the%20right%20supplements." data-start target="_blank" rel="noopener">
@@ -245,10 +257,10 @@
         <p class="section-lead">We take what a friend suggested, what an ad promised, or whatever was on the pharmacy shelf. We never find out if we needed it, or if it worked. Kado starts with your body instead.</p>
       </div>
       <ul class="guess-list">
-        <li><span>💬</span> &ldquo;My friend said everyone should take this.&rdquo;</li>
-        <li><span>📱</span> &ldquo;I saw it in an ad on Instagram.&rdquo;</li>
-        <li><span>💊</span> &ldquo;There are 40 brands. Which one is real?&rdquo;</li>
-        <li><span>🤷</span> &ldquo;I&rsquo;ve taken it for a year. Is it doing anything?&rdquo;</li>
+        <li>&ldquo;My friend said everyone should take this.&rdquo;</li>
+        <li>&ldquo;I saw it in an ad on Instagram.&rdquo;</li>
+        <li>&ldquo;There are 40 brands. Which one is real?&rdquo;</li>
+        <li>&ldquo;I&rsquo;ve taken it for a year. Is it doing anything?&rdquo;</li>
       </ul>
     </div>
   </section>
@@ -294,18 +306,39 @@
     </div>
   </section>
 
+  <section id="evidence" style="padding-top:0;">
+    <div class="evidence">
+      <div>
+        <div class="section-label">Latest evidence</div>
+        <h2>The science keeps changing. <em>Kado keeps up.</em></h2>
+        <p class="section-lead">What doctors know about supplements changes every year. Most people never hear about it, so they keep buying what was recommended years ago.</p>
+        <ul class="evidence-points">
+          <li>Every suggestion is based on the latest medical guidelines and research.</li>
+          <li>When the evidence changes, your plan changes with it.</li>
+          <li>We show you the source, so you can see why.</li>
+        </ul>
+      </div>
+      <div class="guideline">
+        <div class="guideline-date">March 2026 &middot; New guideline</div>
+        <div class="guideline-src">American College of Cardiology and American Heart Association guideline on cholesterol</div>
+        <blockquote>&ldquo;In individuals with dyslipidemia, the use of dietary supplements is not recommended to lower LDL-C or TG.&rdquo;</blockquote>
+        <span class="guideline-grade">Class 3: No benefit</span>
+        <div class="guideline-means"><b>What it means:</b> if your cholesterol or triglycerides are high, the latest evidence says &ldquo;cholesterol support&rdquo; supplements are not the answer. Kado will tell you that, and point you to what does help.</div>
+        <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423" target="_blank" rel="noopener">Read the guideline</a>
+      </div>
+    </div>
+  </section>
+
   <section style="padding-top:0;">
     <div class="section-label">Start your way</div>
     <h2>Start with nothing. <em>Add more when you like.</em></h2>
     <p class="section-lead">Anyone can start, with no report and no health records. The more you share, the more personal your plan gets.</p>
     <div class="ways">
       <div class="way">
-        <div class="way-icon">💬</div>
         <h3>Start with a few questions</h3>
         <p>Tell Kado about your food, routine, medicines and goals. You get a starting plan, and the tests that would make it more precise.</p>
       </div>
       <div class="way">
-        <div class="way-icon">📄</div>
         <h3>Add your reports and history</h3>
         <p>Send a blood report from any lab as a PDF or photo, and tell Kado about past illnesses. Your plan is then built on your actual numbers.</p>
       </div>
