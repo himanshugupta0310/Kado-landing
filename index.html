@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kado | Know which supplements you actually need</title>
-  <meta name="description" content="Kado helps you find the supplements your body needs, choose a brand you can trust, and see if they are working. Checked by real doctors. On WhatsApp, in English, Hindi or Hinglish." />
+  <meta name="description" content="Kado helps you find the supplements your body needs, choose a brand you can trust, and see if they are working. Built by a team of specialists. On WhatsApp, in English, Hindi or Hinglish." />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -125,11 +125,6 @@
     .step li { font-size: 14px; display: flex; gap: 10px; }
     .step li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; margin-top: 9px; }
 
-    /* Two ways to start */
-    .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
-    .way { background: var(--white); border-radius: 28px; padding: 28px; border: 1px solid var(--line); }
-    .way h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; margin-bottom: 8px; }
-    .way p { font-size: 15px; color: var(--muted); }
 
     /* Evidence */
     .evidence { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; }
@@ -172,7 +167,7 @@
     .disclaimer { font-size: 12px; font-style: italic; max-width: 720px; margin: 10px auto 0; line-height: 1.6; }
 
     @media (max-width: 880px) {
-      .hero, .problem, .trust, .ways, .evidence { grid-template-columns: 1fr; }
+      .hero, .problem, .trust, .evidence { grid-template-columns: 1fr; }
       .hero { gap: 40px; padding-top: 16px; }
       .steps { grid-template-columns: 1fr; }
       .data { grid-template-columns: 1fr 1fr; }
@@ -195,7 +190,7 @@
     <a class="logo" href="/">kado<span>.</span>care</a>
     <div class="nav-links">
       <a class="hide-sm" href="#how">How it works</a>
-      <a class="hide-sm" href="#doctors">Doctors</a>
+      <a class="hide-sm" href="#evidence">Evidence</a>
       <a class="nav-cta" href="https://wa.me/918867062200?text=Hi%20Kado%2C%20help%20me%20find%20the%20right%20supplements." data-start target="_blank" rel="noopener">Start on WhatsApp</a>
     </div>
   </nav>
@@ -216,36 +211,36 @@
       <div class="plan-tag">Example</div>
       <div class="plan-head">
         <div class="plan-title">Your supplements</div>
-        <div class="plan-sub">From your blood report</div>
+        <div class="plan-sub">From your report and goals</div>
       </div>
       <div class="supp">
         <div class="supp-top">
-          <div><div class="supp-name">Vitamin D3</div><div class="supp-dose">Once a day, after lunch</div></div>
+          <div><div class="supp-name">Vitamin D3</div><div class="supp-dose">Once a week, for 12 weeks</div></div>
           <span class="pill low">Low in report</span>
         </div>
         <div class="supp-why"><b>Why:</b> your vitamin D was below the healthy range.</div>
-        <div class="brands"><span class="brand pick">Brand A &middot; ₹4/day</span><span class="brand">Brand B &middot; ₹6/day</span><span class="brand">Brand C &middot; ₹3/day</span></div>
+        <div class="brands"><span class="brand pick">Brand A &middot; ₹16/tablet</span><span class="brand">Brand B &middot; ₹24/tablet</span><span class="brand">Brand C &middot; ₹35/tablet</span></div>
       </div>
       <div class="supp">
         <div class="supp-top">
-          <div><div class="supp-name">Vitamin B12</div><div class="supp-dose">Once a day, morning</div></div>
+          <div><div class="supp-name">Vitamin B12</div><div class="supp-dose">1500 mcg once a day, for 30 days</div></div>
           <span class="pill low">Borderline</span>
         </div>
         <div class="supp-why"><b>Why:</b> you are vegetarian and your B12 is at the low end.</div>
       </div>
       <div class="supp">
         <div class="supp-top">
-          <div><div class="supp-name">Iron</div><div class="supp-dose">Not needed</div></div>
-          <span class="pill ok">Normal</span>
+          <div><div class="supp-name">Creatine</div><div class="supp-dose">3 g a day, on workout and rest days</div></div>
+          <span class="pill ok">Your goal</span>
         </div>
-        <div class="supp-why"><b>Skip it:</b> your iron levels are healthy.</div>
+        <div class="supp-why"><b>Why:</b> you work out regularly and want to build strength.</div>
       </div>
       <div class="progress">
         <span>Retest in 90 days</span>
         <div class="progress-bar"><span></span></div>
         <span>Day 56</span>
       </div>
-      <div class="plan-sign">Reviewed by a Kado doctor</div>
+      <div class="plan-sign">Built on logic from a team of specialists</div>
     </div>
   </header>
 
@@ -267,13 +262,13 @@
 
   <section id="how">
     <div class="section-label">How Kado works</div>
-    <h2>Find it. Choose it. <em>Check it works.</em></h2>
+    <h2>Know it. Choose it. <em>Check it works.</em></h2>
     <p class="section-lead">Everything happens on WhatsApp, in a few minutes, in your language.</p>
 
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <h3>Find what you need</h3>
+        <h3>Know what you need</h3>
         <p>A short list made for you, not for everyone.</p>
         <ul>
           <li>Based on your blood report, or a few quick questions</li>
@@ -284,7 +279,7 @@
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <h3>Choose a brand</h3>
+        <h3>Choose a trusted brand</h3>
         <p>Good options side by side, so you can pick with confidence.</p>
         <ul>
           <li>2 or 3 good options for each supplement</li>
@@ -311,7 +306,7 @@
       <div>
         <div class="section-label">Latest evidence</div>
         <h2>The science keeps changing. <em>Kado keeps up.</em></h2>
-        <p class="section-lead">What doctors know about supplements changes every year. Most people never hear about it, so they keep buying what was recommended years ago.</p>
+        <p class="section-lead">What we know about supplements changes every year. Most people never hear about it, so they keep buying what was recommended years ago.</p>
         <ul class="evidence-points">
           <li>Every suggestion is based on the latest medical guidelines and research.</li>
           <li>When the evidence changes, your plan changes with it.</li>
@@ -320,44 +315,29 @@
       </div>
       <div class="guideline">
         <div class="guideline-date">March 2026 &middot; New guideline</div>
-        <div class="guideline-src">American College of Cardiology and American Heart Association guideline on cholesterol</div>
-        <blockquote>&ldquo;In individuals with dyslipidemia, the use of dietary supplements is not recommended to lower LDL-C or TG.&rdquo;</blockquote>
+        <div class="guideline-src">American Heart Association</div>
+        <blockquote>&ldquo;In individuals with dyslipidemia (high cholesterol), the use of dietary supplements (like omega-3) is not recommended to lower LDL or triglycerides.&rdquo;</blockquote>
         <span class="guideline-grade">Class 3: No benefit</span>
-        <div class="guideline-means"><b>What it means:</b> if your cholesterol or triglycerides are high, the latest evidence says &ldquo;cholesterol support&rdquo; supplements are not the answer. Kado will tell you that, and point you to what does help.</div>
+        <div class="guideline-means"><b>What it means:</b> if your LDL cholesterol or triglycerides are high, the latest guidelines say omega-3 / fish oil supplements are not recommended to bring them down.</div>
+        <div class="guideline-means">Kado will let you know the latest evidence from global organisations.</div>
         <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423" target="_blank" rel="noopener">Read the guideline</a>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0;">
-    <div class="section-label">Start your way</div>
-    <h2>Start with nothing. <em>Add more when you like.</em></h2>
-    <p class="section-lead">Anyone can start, with no report and no health records. The more you share, the more personal your plan gets.</p>
-    <div class="ways">
-      <div class="way">
-        <h3>Start with a few questions</h3>
-        <p>Tell Kado about your food, routine, medicines and goals. You get a starting plan, and the tests that would make it more precise.</p>
-      </div>
-      <div class="way">
-        <h3>Add your reports and history</h3>
-        <p>Send a blood report from any lab as a PDF or photo, and tell Kado about past illnesses. Your plan is then built on your actual numbers.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="doctors" style="padding-top:0;">
+  <section id="team" style="padding-top:0;">
     <div class="trust">
       <div class="trust-card dark">
-        <h3>Built and run by doctors</h3>
-        <p>AI helps us read your report and understand your routine. A registered Kado doctor reviews your plan before it reaches you.</p>
+        <h3>Built by a team of specialists</h3>
+        <p>The logic behind every supplement is built and verified by a team of specialists. Kado uses it to make a plan that fits your body, food, routine and goals.</p>
         <p>If something in your report needs a doctor rather than a supplement, we&rsquo;ll tell you clearly.</p>
       </div>
       <div class="trust-card light">
-        <h3>Honest about supplements</h3>
+        <h3>What is a supplement?</h3>
         <ul>
-          <li>Supplements support your health. They don&rsquo;t replace medicines.</li>
-          <li>We never ask you to stop a medicine your doctor gave you.</li>
-          <li>We only suggest what your body needs, and tell you what to skip.</li>
+          <li>A vitamin, mineral or other nutrient, taken as a tablet, capsule or powder, to fill a gap your food isn&rsquo;t covering.</li>
+          <li>Globally, 50+ supplements have moderate to high evidence behind them.</li>
+          <li>Not everyone needs every supplement. The right ones depend on you.</li>
         </ul>
       </div>
     </div>
@@ -388,7 +368,7 @@
 
   <footer>
     &copy; 2026 Kado Care &middot; WhatsApp +91 88670 62200 &middot; <a href="/privacy">Privacy policy</a> &middot; <a href="/doctor">For doctors</a>
-    <p class="disclaimer">Kado gives guidance on supplements and health, reviewed by registered doctors. Supplements are not meant to diagnose, treat, cure or prevent any disease. Kado is not an emergency service. In an emergency, call 112 or go to the nearest hospital.</p>
+    <p class="disclaimer">Kado gives guidance on supplements and health, built by a team of specialists. Supplements are not meant to diagnose, treat, cure or prevent any disease. Kado is not an emergency service. In an emergency, call 112 or go to the nearest hospital.</p>
   </footer>
 
 </div>
