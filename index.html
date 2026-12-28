@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kado | Your parents&rsquo; health, looked after</title>
+  <title>Kado | Manage your parents&rsquo; health, from anywhere</title>
   <meta name="description" content="Kado looks after your parents&rsquo; health when you can&rsquo;t be there: their reports, BP and sugar, the tests they keep skipping, their food, movement and mood. Built by doctors. On WhatsApp." />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
@@ -115,6 +115,9 @@
     .t-card.green { background: var(--green-tint); }
     .t-card.green h3, .t-card.green p { color: var(--green-deep); }
     .t-card.sand { background: var(--sand); }
+    .trust.one { grid-template-columns: 1fr; }
+    .steps.three { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) { .steps.three { grid-template-columns: 1fr; } }
     .t-card ul { list-style: none; display: grid; gap: 10px; }
     .t-card li { display: flex; gap: 10px; font-size: 15px; }
     .t-card li::before { content: "✓"; color: var(--green); font-weight: 600; }
@@ -161,7 +164,7 @@
   <header class="hero">
     <div>
       <div class="pill">Built by doctors</div>
-      <h1>You can&rsquo;t always be there. <em>Kado can.</em></h1>
+      <h1>Manage your parents&rsquo; health. <em>From anywhere.</em></h1>
       <p class="lead">Kado looks after your parents&rsquo; health from wherever you are. Their reports, BP and sugar, the tests they keep skipping, their food, movement and mood, all in one place, with the whole family kept in the loop.</p>
       <a class="wa-btn" href="START" data-start target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.123.554 4.118 1.528 5.855L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Start on WhatsApp</a>
       <p class="note">For parents: English, Hindi or Hinglish. No app to download.</p>
@@ -172,11 +175,12 @@
       <div class="u-head"><div class="u-title">Mummy&rsquo;s update</div><div class="u-date">This month</div></div>
       <div class="u-sub">Age 64 &middot; Lucknow</div>
       <div class="row"><div><b>Blood pressure</b><small>Average 138/86, down from 150/94</small></div><span class="chip good">Improving</span></div>
-      <div class="row"><div><b>Sugar (HbA1c)</b><small>6.4%, close to the diabetes range</small></div><span class="chip watch">Watch</span></div>
+      <div class="row"><div><b>Sugar (HbA1c)</b><small>8.5%, in the diabetes range. Endocrinologist visit needed</small></div><span class="chip due">See specialist</span></div>
       <div class="row"><div><b>Heart check</b><small>Cholesterol test and ECG not done in 3 years</small></div><span class="chip due">Due now</span></div>
+      <div class="row"><div><b>Mammogram</b><small>Breast cancer screening, due this year</small></div><span class="chip due">Due now</span></div>
       <div class="row"><div><b>Food and movement</b><small>Protein up at breakfast, walking 4 days a week</small></div><span class="chip good">On track</span></div>
       <div class="row"><div><b>Mood</b><small>Feeling low and sleeping badly this week</small></div><span class="chip watch">Kado checked in</span></div>
-      <div class="family"><div class="faces"><span>R</span><span>P</span><span>A</span></div><div>Shared with Rahul in Bengaluru, Priya in Dubai and Amit in Toronto</div></div>
+      <div class="family"><div class="faces"><span>K</span><span>A</span></div><div>Shared with Kritika in Bengaluru and Anant in Singapore</div></div>
     </div>
   </header>
 
@@ -235,39 +239,28 @@
         <p class="lead">No more piecing things together on the family group. Everyone sees the same updates, the same plan and what&rsquo;s due next, wherever they live.</p>
       </div>
       <div class="cities">
-        <div class="city"><div class="dot" style="background:var(--coral);">R</div><div>Rahul, Bengaluru<small>Sent Mummy&rsquo;s report</small></div></div>
-        <div class="city"><div class="dot" style="background:var(--green);">P</div><div>Priya, Dubai<small>Sees the monthly update</small></div></div>
-        <div class="city"><div class="dot" style="background:#6B7FB0;">A</div><div>Amit, Toronto<small>Reminded when the heart check is due</small></div></div>
+        <div class="city"><div class="dot" style="background:var(--coral);">K</div><div>Kritika, Bengaluru<small>Reads Mummy&rsquo;s monthly report card</small></div></div>
+        <div class="city"><div class="dot" style="background:var(--green);">A</div><div>Anant, Singapore<small>Reminded when the mammogram is due</small></div></div>
       </div>
     </div>
   </section>
 
   <section id="how" style="padding-top:0;">
     <div class="label">How it works</div>
-    <h2>Start in two minutes. <em>From anywhere.</em></h2>
-    <div class="steps">
-      <div class="step"><h3>Add your parent</h3><p>Message Kado on WhatsApp and forward their latest report. No report? Kado tells you which tests to get.</p></div>
-      <div class="step"><h3>Kado talks to them</h3><p>A short voice call with your parent in their language, about how they feel, their medicines, food and routine.</p></div>
-      <div class="step"><h3>A plan, reviewed by a doctor</h3><p>Tests, food, movement and when to see a specialist, in plain words, checked by a Kado doctor.</p></div>
-      <div class="step"><h3>Kado stays with them</h3><p>Regular check-ins and reminders for your parent, and updates for you and your siblings.</p></div>
+    <h2>A doctor of their own. <em>And a team behind them.</em></h2>
+    <div class="steps three">
+      <div class="step"><h3>A dedicated MD physician</h3><p>Your parents get their own MD physician, who knows their history and looks after their health over time.</p></div>
+      <div class="step"><h3>Specialists when they need them</h3><p>A team of specialists, such as a cardiologist, neurologist or gastroenterologist, steps in when your parents need one.</p></div>
+      <div class="step"><h3>A monthly report card</h3><p>A detailed report card every month on where they stand, shared with you and your siblings.</p></div>
     </div>
   </section>
 
   <section style="padding-top:0;">
-    <div class="trust">
+    <div class="trust one">
       <div class="t-card green">
         <h3>Built by doctors</h3>
-        <p>Kado is run by doctors. AI helps read reports and listen to your parent, and a registered Kado doctor reviews every plan.</p>
+        <p>Kado is run by doctors. Every parent has a registered MD physician who reviews their health and plan, with specialists brought in when needed.</p>
         <p>Advice follows global medical guidelines, and if something needs a doctor in person, Kado says so clearly.</p>
-      </div>
-      <div class="t-card sand">
-        <h3>Easy for parents</h3>
-        <ul>
-          <li>Everything on WhatsApp, which they already use.</li>
-          <li>They can talk instead of typing, in Hindi, English or Hinglish.</li>
-          <li>Plain words, no medical jargon.</li>
-          <li>You can start it for them.</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -287,7 +280,7 @@
   <section style="padding-top:0;">
     <div class="final">
       <h2>They looked after you. <em>Now it&rsquo;s your turn.</em></h2>
-      <p class="lead">Say hi to Kado on WhatsApp and send your parent&rsquo;s report.</p>
+      <p class="lead">Say hi to Kado on WhatsApp to get started.</p>
       <a class="wa-btn" href="START" data-start target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.123.554 4.118 1.528 5.855L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Start on WhatsApp</a>
     </div>
   </section>
